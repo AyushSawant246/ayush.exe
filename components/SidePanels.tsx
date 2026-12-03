@@ -66,6 +66,69 @@ function SessionUptime() {
   return <span className="tabular-nums text-foreground">{`${mm}:${ss}`}</span>
 }
 
+export function SectionGifPanel({
+  title,
+  gifs,
+  side,
+}: {
+  title: string
+  gifs: string[]
+  side: 'left' | 'right'
+}) {
+  const gridRef = useRef<HTMLUListElement>(null)
+  const [visibleCount, setVisibleCount] = useState(gifs.length)
+
+  useEffect(() => {
+    const grid = gridRef.current
+    if (!grid) return
+
+    const updateCapacity = () => {
+      const style = getComputedStyle(grid)
+      const columnGap = Number.parseFloat(style.columnGap) || 0
+      const rowGap = Number.parseFloat(style.rowGap) || 0
+      const tileSize = (grid.clientWidth - columnGap) / 2
+      const rows = Math.floor((grid.clientHeight + rowGap) / (tileSize + rowGap))
+      setVisibleCount(Math.min(gifs.length, rows * 2))
+    }
+
+    updateCapacity()
+    const observer = new ResizeObserver(updateCapacity)
+    observer.observe(grid)
+    return () => observer.disconnect()
+  }, [gifs.length])
+
+  return (
+    <aside
+      aria-label={`${title.replace(/_/g, ' ')} GIF panel`}
+      className={cn(
+        'absolute inset-y-0 z-10 hidden w-[230px] xl:block 2xl:w-[260px]',
+        side === 'left' ? 'xl:-left-[254px] 2xl:-left-[284px]' : 'xl:-right-[254px] 2xl:-right-[284px]',
+      )}
+    >
+      <WindowPanel title={title} meta={`${Math.min(visibleCount, gifs.length)} FILES`} className="flex h-full flex-col" bodyClassName="min-h-0 flex-1 overflow-hidden p-2">
+        <ul
+          ref={gridRef}
+          className="grid h-full min-h-0 content-start grid-cols-2 gap-2 overflow-hidden"
+        >
+          {gifs.slice(0, visibleCount).map((gif) => (
+            <li key={gif} className="group relative aspect-square min-h-0 overflow-hidden border border-primary/40 bg-background">
+              <Image
+                src={`/gifs/${encodeURIComponent(gif)}`}
+                alt={gif.replace(/\.gif$/i, '').replace(/[-_]/g, ' ')}
+                fill
+                sizes="130px"
+                unoptimized
+                className="object-contain saturate-75 transition-[filter,transform] group-hover:saturate-125"
+              />
+              <span aria-hidden="true" className="scanlines absolute inset-0" />
+            </li>
+          ))}
+        </ul>
+      </WindowPanel>
+    </aside>
+  )
+}
+
 function StatusList({ className }: { className?: string }) {
   return (
     <ul className={cn('flex flex-col gap-2.5 font-mono text-[11px] tracking-[0.15em]', className)}>
@@ -123,13 +186,12 @@ export function LeftRail() {
           ))}
         </ul>
       </WindowPanel>
+
     </aside>
   )
 }
 
 export function RightRail() {
-  const log = [...profile.labLog, ...profile.labLog]
-
   return (
     <aside
       aria-label="System side panel"
@@ -167,19 +229,6 @@ export function RightRail() {
       </WindowPanel>
 
       <NowPlaying />
-
-      <WindowPanel title="lab.log" meta="TAIL -F" bodyClassName="p-0">
-        <div className="relative h-32 overflow-hidden">
-          <ul aria-hidden="true" className="flex animate-ticker flex-col gap-1.5 px-3 py-2 font-mono text-[11px] text-muted-foreground">
-            {log.map((entry, i) => (
-              <li key={i} className="truncate">
-                <span className="text-electric">{'›'}</span> {entry}
-              </li>
-            ))}
-          </ul>
-          <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-panel to-transparent" />
-        </div>
-      </WindowPanel>
     </aside>
   )
 }

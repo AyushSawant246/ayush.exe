@@ -10,7 +10,7 @@ export function About() {
 
   return (
     <section id="about" aria-labelledby="about-title" className="flex scroll-mt-28 flex-col gap-8">
-      <SectionHeading id="about-title" index="04" title="ABOUT.TXT" />
+      <SectionHeading id="about-title" index="02" title="ABOUT.TXT" />
 
       <div data-reveal>
         <WindowPanel title="about.txt — notepad.exe" meta="UTF-8 // READ ONLY" bodyClassName="p-0">

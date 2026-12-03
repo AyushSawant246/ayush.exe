@@ -101,7 +101,7 @@ export function Projects() {
     <section id="work" aria-labelledby="projects-title" className="flex scroll-mt-28 flex-col gap-10">
       <SectionHeading
         id="projects-title"
-        index="02"
+        index="03"
         title="PROJECTS.EXE"
         description="Things I've explored, built, experimented with and learned from."
       />

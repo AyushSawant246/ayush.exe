@@ -73,7 +73,6 @@
   --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
   --animate-radar: radar 5s linear infinite;
   --animate-flicker: flicker 6s linear infinite;
-  --animate-ticker: ticker 22s linear infinite;
   --animate-eq: eq 1.2s ease-in-out infinite;
   --animate-scan-band: scan-band 5s linear infinite;
 }
@@ -89,10 +88,6 @@
 @keyframes pulse-dot {
   0%, 100% { opacity: 1; box-shadow: 0 0 0 0 currentColor; }
   50% { opacity: 0.55; box-shadow: 0 0 0 4px transparent; }
-}
-@keyframes ticker {
-  from { transform: translateY(0); }
-  to { transform: translateY(-50%); }
 }
 @keyframes eq {
   0%, 100% { transform: scaleY(0.25); }

@@ -22,7 +22,7 @@ export function Skills() {
     <section aria-labelledby="skills-title" className="flex flex-col gap-8">
       <SectionHeading
         id="skills-title"
-        index="05"
+        index="04"
         title="SKILL_MATRIX"
         description="Areas I actively study and practise. No progress bars or invented percentages — select a module to read what it covers."
       />

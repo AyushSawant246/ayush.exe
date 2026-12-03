@@ -57,19 +57,6 @@ export const profile = {
     { label: 'OCCUPIED AT', value: 'UNIVERSITY', tone: 'accent' },
   ],
 
-  labLog: [
-    '[lab] vm-attacker booted',
-    '[lab] subnet 10.10.0.0/24 up',
-    '[scan] host discovery complete',
-    '[notes] writeup draft saved',
-    '[cam] 128 frames imported',
-    '[edit] colour grade v3',
-    '[read] chapter 7 / networking',
-    '[lab] snapshot restored',
-    '[idea] logged to backlog',
-    '[sys] coffee level nominal',
-  ],
-
   marquee: [
     'CYBERPUNK 2077',
     'CYBERPUNK 2077',

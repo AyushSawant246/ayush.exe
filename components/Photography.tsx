@@ -31,7 +31,7 @@ export function Photography() {
     <section id="photos" aria-labelledby="photos-title" className="flex scroll-mt-28 flex-col gap-8">
       <SectionHeading
         id="photos-title"
-        index="03"
+        index="05"
         title="VISUAL ARCHIVE.JPG"
         description="Portraits, editorial and fashion frames, lifestyle moments and the work behind them. Select any frame to open the viewer."
       />
