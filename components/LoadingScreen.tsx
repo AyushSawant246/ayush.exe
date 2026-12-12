@@ -22,8 +22,10 @@ export function LoadingScreen({ onComplete }: { onComplete: () => void }) {
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduce) {
+      setProgress(100)
       setVisible(false)
-      return
+      const fallbackTimer = setTimeout(onComplete, 600)
+      return () => clearTimeout(fallbackTimer)
     }
 
     const html = document.documentElement
@@ -31,6 +33,16 @@ export function LoadingScreen({ onComplete }: { onComplete: () => void }) {
     const start = performance.now()
     let frame = 0
     let hideTimer: ReturnType<typeof setTimeout> | undefined
+    let watchdogTimer: ReturnType<typeof setTimeout> | undefined
+    let fallbackTimer: ReturnType<typeof setTimeout> | undefined
+
+    const finish = () => {
+      setProgress(100)
+      setVisible(false)
+    }
+
+    watchdogTimer = setTimeout(finish, 2500)
+    fallbackTimer = setTimeout(onComplete, 3200)
 
     const tick = (now: number) => {
       const p = Math.min(1, (now - start) / DURATION)
@@ -38,7 +50,7 @@ export function LoadingScreen({ onComplete }: { onComplete: () => void }) {
       if (p < 1) {
         frame = requestAnimationFrame(tick)
       } else {
-        hideTimer = setTimeout(() => setVisible(false), 280)
+        hideTimer = setTimeout(finish, 280)
       }
     }
     frame = requestAnimationFrame(tick)
@@ -46,9 +58,11 @@ export function LoadingScreen({ onComplete }: { onComplete: () => void }) {
     return () => {
       cancelAnimationFrame(frame)
       if (hideTimer) clearTimeout(hideTimer)
+      if (watchdogTimer) clearTimeout(watchdogTimer)
+      if (fallbackTimer) clearTimeout(fallbackTimer)
       html.style.overflow = ''
     }
-  }, [])
+  }, [onComplete])
 
   const filled = Math.round((progress / 100) * BAR_LENGTH)
   const linesShown = Math.ceil((progress / 100) * BOOT_LINES.length)
